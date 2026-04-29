@@ -1,27 +1,32 @@
-import { GraphQLError } from 'graphql';
-
-const NOT_IMPLEMENTED = (name: string) =>
-  new GraphQLError(`${name} not implemented yet`, {
-    extensions: { code: 'NOT_IMPLEMENTED' },
-  });
+import {
+  deleteExchangeRate,
+  getExchangeRate,
+  postExchangeRate,
+} from '../modules/exchange/exchange.service';
+import type {
+  DeleteExchangeInput,
+  PostExchangeInput,
+} from '../modules/exchange/exchange.types';
 
 export const resolvers = {
   Query: {
-    getExchangeRate: () => {
-      throw NOT_IMPLEMENTED('getExchangeRate');
-    },
+    getExchangeRate: (
+      _parent: unknown,
+      args: { src: string; tgt: string }
+    ) => getExchangeRate(args.src, args.tgt),
   },
   Mutation: {
-    postExchangeRate: () => {
-      throw NOT_IMPLEMENTED('postExchangeRate');
-    },
-    deleteExchangeRate: () => {
-      throw NOT_IMPLEMENTED('deleteExchangeRate');
-    },
+    postExchangeRate: (
+      _parent: unknown,
+      args: { info: PostExchangeInput }
+    ) => postExchangeRate(args.info),
+    deleteExchangeRate: (
+      _parent: unknown,
+      args: { info: DeleteExchangeInput }
+    ) => deleteExchangeRate(args.info),
   },
   ExchangeInfo: {
-    __resolveReference: () => {
-      throw NOT_IMPLEMENTED('ExchangeInfo.__resolveReference');
-    },
+    __resolveReference: (reference: { src: string; tgt: string }) =>
+      getExchangeRate(reference.src, reference.tgt),
   },
 };
