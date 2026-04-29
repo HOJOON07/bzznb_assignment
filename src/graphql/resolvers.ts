@@ -1,3 +1,4 @@
+import { ValidationError } from '../modules/exchange/exchange.errors';
 import {
   deleteExchangeRate,
   getExchangeRate,
@@ -18,12 +19,22 @@ export const resolvers = {
   Mutation: {
     postExchangeRate: (
       _parent: unknown,
-      args: { info: PostExchangeInput }
-    ) => postExchangeRate(args.info),
+      args: { info: PostExchangeInput | null | undefined }
+    ) => {
+      if (!args.info) {
+        throw new ValidationError('info is required');
+      }
+      return postExchangeRate(args.info);
+    },
     deleteExchangeRate: (
       _parent: unknown,
-      args: { info: DeleteExchangeInput }
-    ) => deleteExchangeRate(args.info),
+      args: { info: DeleteExchangeInput | null | undefined }
+    ) => {
+      if (!args.info) {
+        throw new ValidationError('info is required');
+      }
+      return deleteExchangeRate(args.info);
+    },
   },
   ExchangeInfo: {
     __resolveReference: (reference: { src: string; tgt: string }) =>

@@ -11,7 +11,18 @@ import { typeDefs } from './schema';
 export async function createApp(): Promise<Express> {
   const schema = buildSubgraphSchema({ typeDefs, resolvers });
 
-  const apollo = new ApolloServer({ schema });
+  const apollo = new ApolloServer({
+    schema,
+    formatError: (formattedError) => {
+      const { extensions, ...rest } = formattedError;
+      if (!extensions) return rest;
+      const { stacktrace: _drop, ...safeExtensions } = extensions as Record<
+        string,
+        unknown
+      >;
+      return { ...rest, extensions: safeExtensions };
+    },
+  });
   await apollo.start();
 
   const app = express();
