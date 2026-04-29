@@ -1,10 +1,5 @@
 import gql from 'graphql-tag';
 
-/**
- * Apollo Federation v2 subgraph schema.
- * The spec SDL uses `@key(fields: "src, tgt")` with a comma; the v2 parser
- * expects space-separated fields ("src tgt"). The semantics are identical.
- */
 export const typeDefs = gql`
   extend schema
     @link(

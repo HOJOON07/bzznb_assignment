@@ -1,7 +1,12 @@
 import { env } from './config/env';
+import { connectMongo } from './db/mongo';
 import { createApp } from './graphql/server';
+import { ExchangeRate } from './modules/exchange/exchange.model';
 
 async function bootstrap(): Promise<void> {
+  await connectMongo();
+  await ExchangeRate.init();
+
   const app = await createApp();
 
   app.listen(env.port, () => {
