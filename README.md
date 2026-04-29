@@ -1,8 +1,8 @@
-# 환율 CRUD GraphQL API (BE 과제 #02)
+# 환율 CRUD GraphQL API
 
 원화(KRW) ↔ 미화(USD) 환율 정보를 GraphQL로 CRUD하고 MongoDB에 저장하는 서버.
 
-설계 결정과 비즈니스 규칙은 [RESEARCH.md](./RESEARCH.md) 참고.
+구현 과정에서 검토한 기술 개념과 주요 설계 판단은 `RESEARCH.md`에 정리했습니다.
 
 ## 기술 스택
 
